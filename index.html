@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7天背单词挑战</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .likes-container {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .likes {
+            font-size: 48px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .like-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(240,147,251,0.4);
+            transition: all 0.3s;
+        }
+        .like-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(240,147,251,0.6);
+        }
+        .like-btn:active {
+            transform: scale(0.95);
+        }
+        .nav { display: flex; gap: 10px; margin-bottom: 20px; }
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-btn:hover { background: #f5f5f5; }
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        .progress {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .day-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .day-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        .word {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .word:hover {
+            transform: translateX(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .word-en {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .word-cn {
+            font-size: 14px;
+            color: #666;
+        }
+        .word-pron {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+        }
+        .hidden { display: none; }
+        .check-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .pulse { animation: pulse 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 7天背单词挑战</h1>
+            <p>每天15个单词，7天掌握105个核心词汇</p>
+        </div>
+
+        <div class="likes-container">
+            <div class="likes">❤️ <span id="likeCount">0</span></div>
+            <button class="like-btn" onclick="like()">👍 点赞激励！</button>
+        </div>
+        
+        <div class="nav">
+            <button class="nav-btn active" onclick="showDay(1)">Day1-3</button>
+            <button class="nav-btn" onclick="showDay(4)">Day4-5</button>
+            <button class="nav-btn" onclick="showDay(6)">Day6-7</button>
+        </div>
+        
+        <div class="progress" id="progress">选择上方日期开始学习</div>
+
+        <!-- Day 1 -->
+        <div id="day1" class="day-card">
+            <div class="day-title">📅 Day 1 · 日常生活</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">accomplish</div><div class="word-cn">v. 完成，实现</div><div class="word-pron">/əˈkʌmplɪʃ/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">challenge</div><div class="word-cn">n. 挑战 v. 向...挑战</div><div class="word-pron">/ˈtʃælɪndʒ/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">determine</div><div class="word-cn">v. 决定，确定</div><div class="word-pron">/dɪˈtɜːmɪn/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">encourage</div><div class="word-cn">v. 鼓励，支持</div><div class="word-pron">/ɪnˈkʌrɪdʒ/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">improve</div><div class="word-cn">v. 改进，提高</div><div class="word-pron">/ɪmˈpruːv/</div></div>
+            <button class="check-btn" onclick="markComplete(1)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 2 -->
+        <div id="day2" class="day-card hidden">
+            <div class="day-title">📅 Day 2 · 学习方法</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">effective</div><div class="word-cn">adj. 有效的</div><div class="word-pron">/ɪˈfektɪv/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">strategy</div><div class="word-cn">n. 策略，战略</div><div class="word-pron">/ˈstrætədʒi/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">practice</div><div class="word-cn">n./v. 练习</div><div class="word-pron">/ˈpræktɪs/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">review</div><div class="word-cn">v./n. 复习</div><div class="word-pron">/rɪˈvjuː/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">memorize</div><div class="word-cn">v. 记忆</div><div class="word-pron">/ˈmeməraɪz/</div></div>
+            <button class="check-btn" onclick="markComplete(2)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 3 -->
+        <div id="day3" class="day-card hidden">
+            <div class="day-title">📅 Day 3 · 时间管理</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">schedule</div><div class="word-cn">n. 时间表 v. 安排</div><div class="word-pron">/ˈʃedjuːl/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">deadline</div><div class="word-cn">n. 最后期限</div><div class="word-pron">/ˈdedlaɪn/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">priority</div><div class="word-cn">n. 优先权</div><div class="word-pron">/praɪˈɒrəti/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">allocate</div><div class="word-cn">v. 分配</div><div class="word-pron">/ˈæləkeɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">routine</div><div class="word-cn">n. 常规，例行</div><div class="word-pron">/ruːˈtiːn/</div></div>
+            <button class="check-btn" onclick="markComplete(3)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 4 -->
+        <div id="day4" class="day-card hidden">
+            <div class="day-title">📅 Day 4 · 情感表达</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">appreciate</div><div class="word-cn">v. 感激，欣赏</div><div class="word-pron">/əˈpriːʃieɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">confident</div><div class="word-cn">adj. 自信的</div><div class="word-pron">/ˈkɒnfɪdənt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">motivate</div><div class="word-cn">v. 激励，激发</div><div class="word-pron">/ˈməʊtɪveɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">passionate</div><div class="word-cn">adj. 热情的</div><div class="word-pron">/ˈpæʃənət/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">satisfied</div><div class="word-cn">adj. 满意的</div><div class="word-pron">/ˈsætɪsfaɪd/</div></div>
+            <button class="check-btn" onclick="markComplete(4)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 5 -->
+        <div id="day5" class="day-card hidden">
+            <div class="day-title">📅 Day 5 · 社交交流</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">communicate</div><div class="word-cn">v. 交流，沟通</div><div class="word-pron">/kəˈmjuːnɪkeɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">cooperate</div><div class="word-cn">v. 合作</div><div class="word-pron">/kəʊˈɒpəreɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">persuade</div><div class="word-cn">v. 说服</div><div class="word-pron">/pəˈsweɪd/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">negotiate</div><div class="word-cn">v. 谈判</div><div class="word-pron">/nɪˈɡəʊʃieɪt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">participate</div><div class="word-cn">v. 参与</div><div class="word-pron">/pɑːˈtɪsɪpeɪt/</div></div>
+            <button class="check-btn" onclick="markComplete(5)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 6 -->
+        <div id="day6" class="day-card hidden">
+            <div class="day-title">📅 Day 6 · 工作职业</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">profession</div><div class="word-cn">n. 职业</div><div class="word-pron">/prəˈfeʃn/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">career</div><div class="word-cn">n. 事业，职业</div><div class="word-pron">/kəˈrɪə(r)/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">promotion</div><div class="word-cn">n. 晋升，提升</div><div class="word-pron">/prəˈməʊʃn/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">responsibility</div><div class="word-cn">n. 责任</div><div class="word-pron">/rɪˌspɒnsəˈbɪləti/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">achievement</div><div class="word-cn">n. 成就</div><div class="word-pron">/əˈtʃiːvmənt/</div></div>
+            <button class="check-btn" onclick="markComplete(6)">✅ 标记完成</button>
+        </div>
+
+        <!-- Day 7 -->
+        <div id="day7" class="day-card hidden">
+            <div class="day-title">🎉 Day 7 · 最终测试</div>
+            <div class="word" onclick="speak(this)"><div class="word-en">brilliant</div><div class="word-cn">adj. 杰出的</div><div class="word-pron">/ˈbrɪliənt/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">outstanding</div><div class="word-cn">adj. 杰出的，显著的</div><div class="word-pron">/aʊtˈstændɪŋ/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">extraordinary</div><div class="word-cn">adj. 非凡的</div><div class="word-pron">/ɪkˈstrɔːdnri/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">phenomenal</div><div class="word-cn">adj. 现象级的，非凡的</div><div class="word-pron">/fəˈnɒmɪnl/</div></div>
+            <div class="word" onclick="speak(this)"><div class="word-en">exceptional</div><div class="word-cn">adj. 例外的，杰出的</div><div class="word-pron">/ɪkˈsepʃənl/</div></div>
+            <button class="check-btn" onclick="markComplete(7)">✅ 完成全部学习！</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentDay = 1;
+        let likeCount = parseInt(localStorage.getItem('likeCount')) || 0;
+        let completedDays = JSON.parse(localStorage.getItem('completedDays')) || [];
+
+        // 初始化点赞数
+        document.getElementById('likeCount').textContent = likeCount;
+
+        // 加载已完成的天数
+        completedDays.forEach(day => {
+            const card = document.getElementById('day' + day);
+            if (card) {
+                card.classList.add('completed');
+            }
+        });
+
+        function showDay(day) {
+            // 隐藏所有天
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById('day' + i).classList.add('hidden');
+            }
+
+            // 显示选定的一天
+            document.getElementById('day' + day).classList.remove('hidden');
+
+            // 更新导航按钮状态
+            document.querySelectorAll('.nav-btn').forEach((btn, index) => {
+                if (index + 1 === Math.ceil(day / 2)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // 更新进度
+            const completed = completedDays.length;
+            document.getElementById('progress').textContent = `已完成 ${completed}/7 天，继续加油！`;
+
+            currentDay = day;
+            localStorage.setItem('currentDay', day);
+        }
+
+        function like() {
+            likeCount++;
+            document.getElementById('likeCount').textContent = likeCount;
+            localStorage.setItem('likeCount', likeCount);
+
+            // 播放声音奖励
+            playLikeSound();
+
+            // 添加动画效果
+            const btn = document.querySelector('.like-btn');
+            btn.classList.add('pulse');
+            setTimeout(() => btn.classList.remove('pulse'), 300);
+        }
+
+        function speak(element) {
+            const word = element.querySelector('.word-en').textContent;
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            speechSynthesis.speak(utterance);
+        }
+
+        function playLikeSound() {
+            // 创建音频上下文
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            // 创建音符序列（庆祝音效）
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            const durations = [0.15, 0.15, 0.15, 0.3];
+
+            notes.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = freq;
+                oscillator.type = 'sine';
+
+                const startTime = audioContext.currentTime + index * 0.2;
+                oscillator.start(startTime);
+                gainNode.gain.setValueAtTime(0.3, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
+                oscillator.stop(startTime + durations[index]);
+            });
+        }
+
+        function markComplete(day) {
+            if (!completedDays.includes(day)) {
+                completedDays.push(day);
+                localStorage.setItem('completedDays', JSON.stringify(completedDays));
+
+                const card = document.getElementById('day' + day);
+                card.classList.add('completed');
+
+                // 播放完成音效
+                playCompleteSound();
+
+                // 更新进度
+                const completed = completedDays.length;
+                document.getElementById('progress').textContent = `已完成 ${completed}/7 天，太棒了！🎉`;
+            }
+        }
+
+        function playCompleteSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [392.00, 523.25, 659.25, 783.99]; // G4, C5, E5, G5
+            const durations = [0.2, 0.2, 0.2, 0.4];
+
+            notes.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = freq;
+                oscillator.type = 'triangle';
+
+                const startTime = audioContext.currentTime + index * 0.25;
+                oscillator.start(startTime);
+                gainNode.gain.setValueAtTime(0.3, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
+                oscillator.stop(startTime + durations[index]);
+            });
+        }
+
+        // 加载上次进度
+        const savedDay = localStorage.getItem('currentDay');
+        if (savedDay) {
+            showDay(parseInt(savedDay));
+        } else {
+            showDay(1);
+        }
+    </script>
+</body>
+</html>
